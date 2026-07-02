@@ -1,1 +1,19 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fbfbfa"><title>나만쓰는 업무보드 V2</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head><body><main class="app"><section class="hero"><div><p class="eyebrow">Weekly Work Board</p><h1>나만쓰는 업무보드</h1><p class="muted">노션 느낌 · 시작/완료 체크 · 자동 차트</p></div><button id="resetBtn" class="ghost">전체 초기화</button></section><section class="panel"><div class="add-row"><input id="weekInput" placeholder="예: 7월 1주차"><input id="taskInput" placeholder="새 업무 입력"><button id="addBtn">추가</button><button id="csvBtn" class="ghost">CSV</button></div></section><section class="stats"><article class="stat"><span>전체 업무</span><strong id="totalCount">0</strong></article><article class="stat"><span>시작 체크</span><strong id="startCount">0</strong></article><article class="stat"><span>완료 체크</span><strong id="doneCheckCount">0</strong></article><article class="stat"><span>완료율</span><strong id="rateCount">0%</strong></article></section><section class="panel"><div class="panel-title"><strong>시작 vs 완료</strong><span class="muted">월~금 체크 현황</span></div><div id="chart" class="chart"></div><div class="legend"><span class="start-dot"></span>시작 <span class="done-dot"></span>완료</div></section><section class="board"><div class="column"><div class="column-title"><h2>해야 할 일</h2><span id="todoBadge">0</span></div><div id="todoList"></div></div><div class="column"><div class="column-title"><h2>진행 중</h2><span id="doingBadge">0</span></div><div id="doingList"></div></div><div class="column"><div class="column-title"><h2>완료</h2><span id="doneBadge">0</span></div><div id="doneList"></div></div></section></main><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbfbfa" />
+  <title>나만쓰는 업무보드 V5</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
