@@ -1,12 +1,8 @@
-# WorkPilot V7
+# WorkPilot V10 Design
 
-이번 버전은 화면에 V7이 명확히 표시됩니다.
-
-구성:
-- index.html
-- style.css
-- app.js
-- manifest.json
-- README.md
-
-GitHub에 압축을 푼 파일 5개를 전부 덮어쓰기 업로드하세요.
+개선:
+- 업무카드 가독성 개선
+- 상세 보기 버튼 스타일 개선
+- 상세 영역 박스 분리
+- 입력칸/버튼/체크 영역 여백 조정
+- V9 데이터 자동 이어받기
