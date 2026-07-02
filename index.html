@@ -4,41 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fbfbfa">
-  <title>WorkPilot V6</title>
+  <title>WorkPilot V7</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="layout">
-  <aside class="sidebar" id="sidebar">
+<div class="shell">
+  <aside class="sidebar">
     <div class="brand">
-      <div class="logo">W</div>
+      <div class="mark">W</div>
       <div>
-        <b>WorkPilot</b>
-        <span>업무비서</span>
+        <strong>WorkPilot</strong>
+        <small>V7 · 업무비서</small>
       </div>
     </div>
-    <nav>
-      <button class="nav active" data-view="dashboard">🏠 대시보드</button>
-      <button class="nav" data-view="tasks">📋 업무</button>
-      <button class="nav" data-view="today">☀ 오늘</button>
-      <button class="nav" data-view="report">📊 리포트</button>
-      <button class="nav" data-view="settings">⚙ 설정</button>
-    </nav>
+    <button class="nav active" data-view="dashboard">🏠 대시보드</button>
+    <button class="nav" data-view="tasks">📋 업무</button>
+    <button class="nav" data-view="today">☀ 오늘</button>
+    <button class="nav" data-view="report">📊 리포트</button>
+    <button class="nav" data-view="settings">⚙ 설정</button>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <button class="menuBtn" id="menuBtn">☰</button>
       <div>
-        <p class="eyebrow">AI 업무비서 시제품</p>
+        <p class="kicker">WorkPilot V7</p>
         <h1 id="pageTitle">대시보드</h1>
       </div>
-      <button class="ghost" id="hideDoneBtn">완료 숨기기</button>
+      <button id="hideDoneBtn" class="soft">완료 숨기기</button>
     </header>
 
     <section class="quick card">
-      <input id="quickInput" placeholder="지금 생각난 업무를 바로 입력">
+      <input id="quickInput" placeholder="업무를 빠르게 입력">
       <select id="quickPriority">
         <option value="mid">보통</option>
         <option value="high">긴급</option>
@@ -48,33 +45,39 @@
     </section>
 
     <section class="view active" id="view-dashboard">
-      <section class="heroGrid">
-        <div class="assistant card">
-          <span class="label">🔥 지금 해야 하는 일</span>
+      <div class="dashGrid">
+        <section class="card assistant">
+          <span>🔥 지금 해야 하는 일</span>
           <h2 id="nextTask">업무를 추가해보세요</h2>
-          <p id="nextTaskSub">긴급·진행중·마감일 기준으로 자동 추천</p>
-        </div>
-        <div class="progressCard card">
-          <span class="label">오늘 진행률</span>
+          <p id="nextTaskSub">긴급 · 진행중 · 마감일 기준으로 추천됩니다.</p>
+        </section>
+        <section class="card progressCard">
+          <span>오늘 진행률</span>
           <strong id="rateText">0%</strong>
-          <div class="bar"><div id="rateBar"></div></div>
-        </div>
-      </section>
+          <div class="progress"><div id="rateBar"></div></div>
+        </section>
+      </div>
 
       <section class="stats">
-        <div class="stat card"><span>전체</span><b id="statTotal">0</b></div>
-        <div class="stat card"><span>진행중</span><b id="statDoing">0</b></div>
-        <div class="stat card"><span>완료</span><b id="statDone">0</b></div>
-        <div class="stat card"><span>긴급</span><b id="statHigh">0</b></div>
+        <article class="card stat"><span>전체</span><b id="statTotal">0</b></article>
+        <article class="card stat"><span>진행중</span><b id="statDoing">0</b></article>
+        <article class="card stat"><span>완료</span><b id="statDone">0</b></article>
+        <article class="card stat"><span>긴급</span><b id="statHigh">0</b></article>
       </section>
 
       <section class="card">
-        <div class="sectionHead"><b>주간 시작/완료</b><span>월~금</span></div>
+        <div class="sectionHead">
+          <b>주간 시작 / 완료</b>
+          <small>월~금</small>
+        </div>
         <div id="chart" class="chart"></div>
       </section>
 
       <section class="card">
-        <div class="sectionHead"><b>오늘 할 일</b><span id="todayCount">0건</span></div>
+        <div class="sectionHead">
+          <b>오늘 할 일</b>
+          <small id="todayCount">0건</small>
+        </div>
         <div id="todayPreview" class="miniList"></div>
       </section>
     </section>
@@ -89,44 +92,50 @@
           <option value="low">낮음</option>
         </select>
       </div>
-      <div id="sections"></div>
+      <div id="taskSections"></div>
     </section>
 
     <section class="view" id="view-today">
       <section class="card">
-        <div class="sectionHead"><b>오늘 집중 업무</b><span>진행중·긴급·마감 기준</span></div>
+        <div class="sectionHead">
+          <b>오늘 집중 업무</b>
+          <small>긴급 · 진행중 · 마감 기준</small>
+        </div>
         <div id="todayFull" class="taskList"></div>
       </section>
     </section>
 
     <section class="view" id="view-report">
       <section class="card">
-        <div class="sectionHead"><b>이번 주 요약</b><span>자동 집계</span></div>
+        <div class="sectionHead">
+          <b>이번 주 요약</b>
+          <small>자동 집계</small>
+        </div>
         <div id="reportBox" class="report"></div>
       </section>
     </section>
 
     <section class="view" id="view-settings">
-      <section class="card settings">
+      <section class="card">
         <h2>설정</h2>
+        <p class="muted">현재 버전: <b>WorkPilot V7</b></p>
         <button id="exportBtn">CSV 백업</button>
         <button id="resetBtn" class="danger">전체 초기화</button>
-        <p class="muted">CSV는 백업용입니다. 평소에는 앱 안에 자동 저장됩니다.</p>
       </section>
     </section>
   </main>
 
   <aside class="rightbar">
-    <section class="card">
-      <span class="label">⚠ 미완료</span>
+    <section class="card side">
+      <span>⚠ 미완료</span>
       <strong id="sideLeft">0건</strong>
     </section>
-    <section class="card">
-      <span class="label">📌 고정</span>
+    <section class="card side">
+      <span>📌 고정 업무</span>
       <div id="pinnedList" class="sideList"></div>
     </section>
-    <section class="card">
-      <span class="label">최근 완료</span>
+    <section class="card side">
+      <span>최근 완료</span>
       <div id="recentDone" class="sideList"></div>
     </section>
   </aside>

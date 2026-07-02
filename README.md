@@ -1,7 +1,12 @@
-# WorkPilot V6
+# WorkPilot V7
 
-업무비서형 레이아웃:
-- PC: 좌측 메뉴 + 중앙 업무 + 우측 대시보드
-- 아이폰: 하단 탭바
-- 대시보드/업무/오늘/리포트/설정
-- V2~V5 데이터 자동 이어받기
+이번 버전은 화면에 V7이 명확히 표시됩니다.
+
+구성:
+- index.html
+- style.css
+- app.js
+- manifest.json
+- README.md
+
+GitHub에 압축을 푼 파일 5개를 전부 덮어쓰기 업로드하세요.
